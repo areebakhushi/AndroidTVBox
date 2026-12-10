@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+
+    <!-- Outer Orbital Ring -->
+    <path
+        android:pathData="M48,10 A38,38 0 1,1 47.99,10 Z"
+        android:strokeWidth="3.5"
+        android:strokeAlpha="0.9">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:startX="12"
+                android:startY="12"
+                android:endX="84"
+                android:endY="84"
+                android:type="linear">
+                <item android:color="#EDE0FF" android:offset="0" />
+                <item android:color="#8D4FFF" android:offset="0.45" />
+                <item android:color="#523787" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- 3D Extruded Play Spine -->
+    <path android:pathData="M35,28.5 C35,26.2 37.5,24.8 39.5,26 L45,29.5 V66.5 L39.5,70 C37.5,71.2 35,69.8 35,67.5 V28.5 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="32"
+                android:startY="26"
+                android:endX="42"
+                android:endY="70"
+                android:type="linear">
+                <item android:color="#A476FF" android:offset="0" />
+                <item android:color="#5A00C6" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- 3D Upper Specular Facet -->
+    <path android:pathData="M39.5,26 L71.5,45.2 C73.4,46.3 73.4,49.7 71.5,50.8 L45,48 L39.5,26 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="34"
+                android:startY="24"
+                android:endX="72"
+                android:endY="48"
+                android:type="linear">
+                <item android:color="#FFFFFF" android:offset="0" />
+                <item android:color="#D2BBFF" android:offset="0.55" />
+                <item android:color="#8D4FFF" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- 3D Lower Facet -->
+    <path android:pathData="M39.5,70 L71.5,50.8 L45,48 L39.5,70 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="34"
+                android:startY="48"
+                android:endX="72"
+                android:endY="72"
+                android:type="linear">
+                <item android:color="#7C3AED" android:offset="0" />
+                <item android:color="#3F008E" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>

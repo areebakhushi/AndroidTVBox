@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Spacing Scale -->
+    <dimen name="space_xs">4dp</dimen>
+    <dimen name="space_sm">8dp</dimen>
+    <dimen name="space_md">12dp</dimen>
+    <dimen name="space_lg">16dp</dimen>
+    <dimen name="space_xl">24dp</dimen>
+    <dimen name="space_2xl">32dp</dimen>
+    <dimen name="tv_overscan_horizontal">32dp</dimen>
+    <dimen name="tv_overscan_vertical">24dp</dimen>
+
+    <!-- Radii -->
+    <dimen name="radius_sm">6dp</dimen>
+    <dimen name="radius_default">10dp</dimen>
+    <dimen name="radius_md">12dp</dimen>
+    <dimen name="radius_lg">16dp</dimen>
+    <dimen name="radius_xl">20dp</dimen>
+    <dimen name="radius_pill">999dp</dimen>
+
+    <!-- TV Card & Component Dimensions -->
+    <dimen name="tv_nav_rail_width">210dp</dimen>
+    <dimen name="poster_card_width">156dp</dimen>
+    <dimen name="poster_card_height">234dp</dimen>
+    <dimen name="continue_card_width">260dp</dimen>
+    <dimen name="continue_card_image_height">146dp</dimen>
+    <dimen name="profile_avatar_size">84dp</dimen>
+    <dimen name="cast_avatar_size">68dp</dimen>
+    <dimen name="focus_stroke_width">3dp</dimen>
+</resources>

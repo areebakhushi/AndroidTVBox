@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand & Accent Tokens -->
+    <color name="streamix_accent">#8D4FFF</color>
+    <color name="streamix_rating_gold">#F59346</color>
+
+    <!-- Dark Surface & Color Tokens (Primary Streamix Theme) -->
+    <color name="dark_primary">#D2BBFF</color>
+    <color name="dark_on_primary">#3F008E</color>
+    <color name="dark_primary_container">#7C3AED</color>
+    <color name="dark_on_primary_container">#EDE0FF</color>
+
+    <color name="dark_secondary">#D2BBFF</color>
+    <color name="dark_on_secondary">#3B1E6F</color>
+    <color name="dark_secondary_container">#523787</color>
+    <color name="dark_on_secondary_container">#C3A6FF</color>
+
+    <color name="dark_tertiary">#FFB784</color>
+    <color name="dark_on_tertiary">#4F2500</color>
+    <color name="dark_tertiary_container">#A15100</color>
+    <color name="dark_on_tertiary_container">#FFE0CD</color>
+
+    <color name="dark_error">#FFB4AB</color>
+    <color name="dark_on_error">#690005</color>
+    <color name="dark_error_container">#93000A</color>
+    <color name="dark_on_error_container">#FFDAD6</color>
+
+    <color name="dark_background">#13121C</color>
+    <color name="dark_on_background">#E4E1EE</color>
+    <color name="dark_surface">#13121C</color>
+    <color name="dark_surface_container_lowest">#0D0D16</color>
+    <color name="dark_surface_container_low">#1B1B24</color>
+    <color name="dark_surface_container">#1F1F28</color>
+    <color name="dark_surface_container_high">#292933</color>
+    <color name="dark_surface_container_highest">#34343E</color>
+    <color name="dark_on_surface">#E4E1EE</color>
+    <color name="dark_surface_variant">#4A4455</color>
+    <color name="dark_on_surface_variant">#CCC3D8</color>
+    <color name="dark_outline">#958DA1</color>
+    <color name="dark_outline_variant">#4A4455</color>
+
+    <!-- Scrims & Translucency -->
+    <color name="scrim_dark_heavy">#E613121C</color>
+    <color name="scrim_dark_medium">#8C13121C</color>
+    <color name="scrim_dark_light">#4D13121C</color>
+    <color name="outline_subtle">#4D4A4455</color>
+    <color name="primary_glow">#598D4FFF</color>
+</resources>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Streamix</string>
+    <string name="tagline">YOUR WORLD OF ENTERTAINMENT</string>
+    <string name="loading">Loading…</string>
+    <string name="whos_watching">Who\'s watching?</string>
+    <string name="select_profile_subtitle">Select a profile to personalize your feed</string>
+    <string name="edit_profiles">Edit Profiles</string>
+    <string name="done_editing">Done</string>
+    <string name="add_profile">Add Profile</string>
+    <string name="parental_hint">Manage parental controls in Settings</string>
+
+    <string name="nav_home">Home</string>
+    <string name="nav_movies">Movies</string>
+    <string name="nav_tv_shows">TV Shows</string>
+    <string name="nav_search">Search</string>
+    <string name="nav_watchlist">Watchlist</string>
+    <string name="nav_settings">Settings</string>
+
+    <string name="new_release">NEW RELEASE</string>
+    <string name="watch_now">Watch Now</string>
+    <string name="watchlist">Watchlist</string>
+    <string name="in_watchlist">In Watchlist</string>
+    <string name="see_all">See All</string>
+    <string name="browse_by_genre">Browse by Genre</string>
+    <string name="continue_watching">Continue Watching</string>
+    <string name="trending_movies">Trending Movies</string>
+    <string name="popular_tv_shows">Popular TV Shows</string>
+
+    <string name="play_movie">Play Movie</string>
+    <string name="overview">Overview</string>
+    <string name="cast_and_crew">Cast &amp; Crew</string>
+    <string name="similar_movies">Similar Movies</string>
+    <string name="similar_shows">Similar Shows</string>
+    <string name="episodes">Episodes</string>
+    <string name="season_1">Season 1</string>
+    <string name="season_2">Season 2</string>
+
+    <string name="search_hint">Search movies, shows, actors…</string>
+    <string name="recent_searches">Recent Searches</string>
+    <string name="clear">Clear</string>
+    <string name="popular_filters">Popular Filters</string>
+    <string name="popular_searches">Popular Searches</string>
+    <string name="search_results">Search Results</string>
+
+    <string name="my_watchlist">My Watchlist</string>
+    <string name="empty_shows_title">No TV Shows Saved</string>
+    <string name="empty_shows_desc">Save series you want to binge next and they will appear here.</string>
+    <string name="empty_movies_title">No Movies Saved</string>
+    <string name="empty_movies_desc">Add movies from Home or Discover to build your personal queue.</string>
+    <string name="browse_tv_shows">Browse TV Shows</string>
+    <string name="browse_movies">Browse Movies</string>
+
+    <string name="settings">Settings</string>
+    <string name="switch_profile">Switch</string>
+    <string name="playback">Playback</string>
+    <string name="auto_play_title">Auto-Play Next Episode</string>
+    <string name="auto_play_desc">Start next episode automatically</string>
+    <string name="streaming_quality">Streaming Quality</string>
+    <string name="streaming_quality_desc">Best available on Wi-Fi</string>
+    <string name="preferences_info">Preferences &amp; Info</string>
+    <string name="display_language">Display Language</string>
+    <string name="subtitle_appearance">Subtitle Appearance</string>
+    <string name="app_version">App Version</string>
+    <string name="clear_cache_label">Clear Cache (428 MB)</string>
+    <string name="cache_cleared_label">Cache Cleared (0 MB)</string>
+</resources>

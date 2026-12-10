@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="96dp"
+    android:layout_height="wrap_content"
+    android:layout_marginEnd="@dimen/space_md"
+    android:background="@drawable/bg_tv_focus_card"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="@dimen/space_sm">
+
+    <TextView
+        android:id="@+id/tvCastInitials"
+        android:layout_width="@dimen/cast_avatar_size"
+        android:layout_height="@dimen/cast_avatar_size"
+        android:background="@drawable/bg_avatar_circle"
+        android:gravity="center"
+        android:text="TC"
+        android:textColor="@color/dark_on_primary_container"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvCastName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_xs"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:text="T. Chalamet"
+        android:textColor="@color/dark_on_surface"
+        android:textSize="12sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvCastRole"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:text="Paul"
+        android:textColor="@color/dark_on_surface_variant"
+        android:textSize="11sp" />
+
+</LinearLayout>
