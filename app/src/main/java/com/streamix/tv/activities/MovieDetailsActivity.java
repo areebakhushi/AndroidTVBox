@@ -76,7 +76,7 @@ public class MovieDetailsActivity extends AppCompatActivity {
         btnPlay.setOnClickListener(v -> {
             Intent intent = new Intent(this, VideoPlayerActivity.class);
             intent.putExtra(VideoPlayerActivity.EXTRA_MEDIA_ID, movie.getId());
-            intent.putExtra(VideoPlayerActivity.EXTRA_STREAM_URL, "https://samplelib.com/mp4/sample-30s.mp4");
+            intent.putExtra(VideoPlayerActivity.EXTRA_STREAM_URL, movie.getStreamUrl());
             startActivity(intent);
         });
         btnWatchlist.setOnClickListener(v -> {

@@ -32,10 +32,11 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-public class HomeFragment extends Fragment {
+public class HomeFragment extends Fragment implements StreamixRepository.DataLoadedListener {
 
     private final StreamixRepository repo = StreamixRepository.getInstance();
     private MediaPosterAdapter trendingAdapter;
+    private MediaPosterAdapter popularTvAdapter;
     private TextView tvHeroWatchlistLabel;
     private ImageView ivHeroWatchlistIcon;
     private MediaItem heroMovie;
@@ -61,24 +62,30 @@ public class HomeFragment extends Fragment {
         tvHeroWatchlistLabel = view.findViewById(R.id.tvHeroWatchlistLabel);
         ivHeroWatchlistIcon = view.findViewById(R.id.ivHeroWatchlistIcon);
 
-        tvTitle.setText(heroMovie.getTitle());
-        tvMeta.setText(String.format("%s • %s • 4K", heroMovie.getYear(), heroMovie.getDurationOrSeasons()));
-        tvSynopsis.setText(heroMovie.getOverview());
-        ImageLoader.load(ivHero, heroMovie.getBackdropUrl(), heroMovie.getFallbackPosterResId());
+        if (heroMovie != null) {
+            tvTitle.setText(heroMovie.getTitle());
+            tvMeta.setText(String.format("%s • %s • 4K", heroMovie.getYear(), heroMovie.getDurationOrSeasons()));
+            tvSynopsis.setText(heroMovie.getOverview());
+            ImageLoader.load(ivHero, heroMovie.getBackdropUrl(), heroMovie.getFallbackPosterResId());
+        }
         refreshWatchlistButton();
 
         TvFocusHelper.attachFocusScale(btnWatch, 1.04f);
         TvFocusHelper.attachFocusScale(btnWatchlist, 1.04f);
 
         btnWatch.setOnClickListener(v -> {
-            Intent intent = new Intent(requireContext(), VideoPlayerActivity.class);
-            intent.putExtra(VideoPlayerActivity.EXTRA_MEDIA_ID, heroMovie.getId());
-            startActivity(intent);
+            if (heroMovie != null) {
+                Intent intent = new Intent(requireContext(), VideoPlayerActivity.class);
+                intent.putExtra(VideoPlayerActivity.EXTRA_MEDIA_ID, heroMovie.getId());
+                startActivity(intent);
+            }
         });
 
         btnWatchlist.setOnClickListener(v -> {
-            repo.toggleWatchlist(heroMovie.getId());
-            refreshWatchlistButton();
+            if (heroMovie != null) {
+                repo.toggleWatchlist(heroMovie.getId());
+                refreshWatchlistButton();
+            }
         });
 
         // Browse by Genre
@@ -110,12 +117,37 @@ public class HomeFragment extends Fragment {
         // Popular TV Shows
         RecyclerView rvShows = view.findViewById(R.id.rvPopularTvShows);
         rvShows.setLayoutManager(new LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false));
-        rvShows.setAdapter(new MediaPosterAdapter(repo.getPopularTvShows(), this::openDetails));
+        popularTvAdapter = new MediaPosterAdapter(repo.getPopularTvShows(), this::openDetails);
+        rvShows.setAdapter(popularTvAdapter);
 
         // See All links
         view.findViewById(R.id.btnSeeAllGenres).setOnClickListener(v -> navigateTab(MainTvActivity.TAB_MOVIES));
         view.findViewById(R.id.btnSeeAllMovies).setOnClickListener(v -> navigateTab(MainTvActivity.TAB_MOVIES));
         view.findViewById(R.id.btnSeeAllTv).setOnClickListener(v -> navigateTab(MainTvActivity.TAB_TV_SHOWS));
+    }
+
+    @Override
+    public void onStart() {
+        super.onStart();
+        repo.addDataLoadedListener(this);
+    }
+
+    @Override
+    public void onStop() {
+        super.onStop();
+        repo.removeDataLoadedListener(this);
+    }
+
+    @Override
+    public void onDataLoaded() {
+        if (isAdded() && getView() != null) {
+            if (trendingAdapter != null) {
+                trendingAdapter.updateItems(repo.getTrendingMovies());
+            }
+            if (popularTvAdapter != null) {
+                popularTvAdapter.updateItems(repo.getPopularTvShows());
+            }
+        }
     }
 
     @Override

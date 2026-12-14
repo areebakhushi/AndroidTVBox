@@ -1,29 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/playerRootLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/dark_surface_container_lowest">
 
-    <!-- 16:9 Full-Bleed Cinema Playback Stage (Media3 PlayerView ready) -->
-    <ImageView
-        android:id="@+id/ivPlaybackStage"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:contentDescription="@null"
-        android:scaleType="centerCrop"
-        android:src="@drawable/poster_dune"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <!-- ExoPlayer PlayerView container placeholder for live Media3 binding -->
+    <!-- ExoPlayer PlayerView container for live Media3 playback (clickable="false" so touches pass through to overlay controls) -->
     <androidx.media3.ui.PlayerView
         android:id="@+id/exoPlayerView"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:visibility="gone"
+        android:clickable="false"
+        android:focusable="false"
+        android:visibility="visible"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -35,7 +25,7 @@
         android:id="@+id/playerOverlayScrim"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:background="#660D0D16"
+        android:background="#550D0D16"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -195,8 +185,8 @@
             android:id="@+id/playerSeekBar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:max="9960"
-            android:progress="5894"
+            android:max="30"
+            android:progress="0"
             android:progressTint="@color/dark_primary_container"
             android:thumbTint="@color/dark_primary" />
 
@@ -211,7 +201,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:fontFamily="monospace"
-                android:text="01:38:14"
+                android:text="00:00"
                 android:textColor="@color/dark_on_surface_variant"
                 android:textSize="12sp" />
 
@@ -220,7 +210,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="monospace"
-                android:text="02:46:00"
+                android:text="00:30"
                 android:textColor="@color/dark_on_surface_variant"
                 android:textSize="12sp" />
         </LinearLayout>

@@ -115,7 +115,7 @@ public class TvShowDetailsActivity extends AppCompatActivity {
         Intent intent = new Intent(this, VideoPlayerActivity.class);
         intent.putExtra(VideoPlayerActivity.EXTRA_MEDIA_ID, show.getId());
         intent.putExtra(VideoPlayerActivity.EXTRA_TITLE_OVERRIDE, titleOverride);
-        intent.putExtra(VideoPlayerActivity.EXTRA_STREAM_URL, "https://samplelib.com/mp4/sample-30s.mp4");
+        intent.putExtra(VideoPlayerActivity.EXTRA_STREAM_URL, show.getStreamUrl());
         startActivity(intent);
     }
 }

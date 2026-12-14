@@ -1,6 +1,17 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
 }
+
+val localProperties = Properties().apply {
+    val file = rootProject.file("local.properties")
+    if (file.exists()) {
+        load(file.inputStream())
+    }
+}
+val tmdbApiKey = localProperties.getProperty("TMDB_API_KEY", "a8e6665b77d246d46ca7769d27933f0e")
+val tmdbBearerToken = localProperties.getProperty("TMDB_BEARER_TOKEN", "eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJhOGU2NjY1Yjc3ZDI0NmQ0NmNhNzc2OWQyNzkzM2YwZSIsIm5iZiI6MTc5NEG2MTc4NDMuwOTIsInN1YiI6IjZiMTAxYmYzOTBjYzlhNTg0ZDJkNjQ3OCIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.SEkDaMntQRU1Ej8LMPVxaSfWha3vAqh660oxE6zOGRQ")
 
 android {
     namespace = "com.streamix.tv"
@@ -14,7 +25,8 @@ android {
         versionName = "4.2.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        buildConfigField("String", "TMDB_API_KEY", "\"e4142f36bc6a54f0a996f034ef73b24f\"")
+        buildConfigField("String", "TMDB_API_KEY", "\"$tmdbApiKey\"")
+        buildConfigField("String", "TMDB_BEARER_TOKEN", "\"$tmdbBearerToken\"")
         buildConfigField("String", "TMDB_BASE_URL", "\"https://api.themoviedb.org/3/\"")
     }
 

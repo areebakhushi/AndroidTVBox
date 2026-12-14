@@ -16,7 +16,6 @@ import com.streamix.tv.database.StreamixRepository;
 import com.streamix.tv.models.MediaItem;
 import com.streamix.tv.player.PlaybackStateListener;
 import com.streamix.tv.player.StreamixPlayerController;
-import com.streamix.tv.utils.ImageLoader;
 import com.streamix.tv.utils.TimeFormatter;
 import com.streamix.tv.utils.TvFocusHelper;
 
@@ -41,19 +40,14 @@ public class VideoPlayerActivity extends AppCompatActivity implements PlaybackSt
         String mediaId = getIntent().getStringExtra(EXTRA_MEDIA_ID);
         String titleOverride = getIntent().getStringExtra(EXTRA_TITLE_OVERRIDE);
         String streamUrl = getIntent().getStringExtra(EXTRA_STREAM_URL);
-        if (streamUrl == null || streamUrl.isEmpty()) {
-            streamUrl = "https://samplelib.com/mp4/sample-30s.mp4";
-        }
         MediaItem media = repo.findById(mediaId != null ? mediaId : "dune_2");
 
-        ImageView ivStage = findViewById(R.id.ivPlaybackStage);
         PlayerView exoPlayerView = findViewById(R.id.exoPlayerView);
         TextView tvTitle = findViewById(R.id.tvPlayerTitle);
         TextView tvBadge = findViewById(R.id.tvPlayerBadge);
 
-        tvTitle.setText(titleOverride != null ? titleOverride : media.getTitle());
+        tvTitle.setText(titleOverride != null ? titleOverride : (media != null ? media.getTitle() : "Dune: Part Two"));
         tvBadge.setText("4K • DOLBY VISION");
-        ImageLoader.load(ivStage, media.getBackdropUrl(), media.getFallbackPosterResId());
 
         ivPlayPauseIcon = findViewById(R.id.ivPlayPauseIcon);
         seekBar = findViewById(R.id.playerSeekBar);
@@ -84,12 +78,8 @@ public class VideoPlayerActivity extends AppCompatActivity implements PlaybackSt
         TvFocusHelper.attachFocusScale(btnSpeed, 1.04f);
         TvFocusHelper.attachFocusScale(btnQuality, 1.04f);
 
-        controller = new StreamixPlayerController(this);
-        if (streamUrl != null && !streamUrl.isEmpty()) {
-            exoPlayerView.setVisibility(View.VISIBLE);
-            ivStage.setVisibility(View.GONE);
-        }
-        controller.attachExoPlayer(this, exoPlayerView, streamUrl);
+        controller = new StreamixPlayerController(this, mediaId, this);
+        controller.attachExoPlayer(exoPlayerView, streamUrl);
 
         btnClose.setOnClickListener(v -> finish());
         btnCast.setOnClickListener(v ->

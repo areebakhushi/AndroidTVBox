@@ -1,5 +1,7 @@
 package com.streamix.tv.models;
 
+import com.streamix.tv.player.PlaybackSourceRepository;
+
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
@@ -30,6 +32,7 @@ public class MediaItem implements Serializable {
     private final List<CastMember> cast;
     private final List<Episode> season1Episodes;
     private final List<Episode> season2Episodes;
+    private String streamUrl;
 
     public MediaItem(
             String id,
@@ -93,6 +96,17 @@ public class MediaItem implements Serializable {
     public List<CastMember> getCast() { return cast; }
     public List<Episode> getSeason1Episodes() { return season1Episodes; }
     public List<Episode> getSeason2Episodes() { return season2Episodes; }
+
+    public String getStreamUrl() {
+        if (streamUrl != null && !streamUrl.isEmpty()) {
+            return streamUrl;
+        }
+        return PlaybackSourceRepository.getStreamUrl(id);
+    }
+
+    public void setStreamUrl(String streamUrl) {
+        this.streamUrl = streamUrl;
+    }
 
     public String getPrimaryGenre() {
         return genres.isEmpty() ? "Drama" : genres.get(0);
