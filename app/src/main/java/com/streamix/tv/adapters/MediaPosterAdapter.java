@@ -5,11 +5,13 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.streamix.tv.R;
+import com.streamix.tv.database.StreamixRepository;
 import com.streamix.tv.models.MediaItem;
 import com.streamix.tv.utils.ImageLoader;
 import com.streamix.tv.utils.TvFocusHelper;
@@ -53,9 +55,22 @@ public class MediaPosterAdapter extends RecyclerView.Adapter<MediaPosterAdapter.
     @Override
     public void onBindViewHolder(@NonNull PosterViewHolder holder, int position) {
         MediaItem item = items.get(position);
+        StreamixRepository repo = StreamixRepository.getInstance();
+
         holder.tvTitle.setText(item.getTitle());
         holder.tvSubtitle.setText(String.format(Locale.US, "%s • %.1f", item.getYear(), item.getRating()));
         ImageLoader.load(holder.ivPoster, item.getPosterUrl(), item.getFallbackPosterResId());
+
+        boolean inWatchlist = repo.isInWatchlist(item.getId());
+        holder.ivWatchlistBadge.setImageResource(inWatchlist ? R.drawable.ic_bookmark : R.drawable.ic_add);
+
+        holder.ivWatchlistBadge.setOnClickListener(v -> {
+            repo.toggleWatchlist(item.getId());
+            boolean saved = repo.isInWatchlist(item.getId());
+            holder.ivWatchlistBadge.setImageResource(saved ? R.drawable.ic_bookmark : R.drawable.ic_add);
+            Toast.makeText(v.getContext(), saved ? "Added to Watchlist" : "Removed from Watchlist", Toast.LENGTH_SHORT).show();
+        });
+
         holder.itemView.setOnClickListener(v -> {
             if (listener != null) listener.onMediaClicked(item);
         });
@@ -68,12 +83,14 @@ public class MediaPosterAdapter extends RecyclerView.Adapter<MediaPosterAdapter.
 
     static class PosterViewHolder extends RecyclerView.ViewHolder {
         final ImageView ivPoster;
+        final ImageView ivWatchlistBadge;
         final TextView tvTitle;
         final TextView tvSubtitle;
 
         PosterViewHolder(@NonNull View itemView) {
             super(itemView);
             ivPoster = itemView.findViewById(R.id.ivPoster);
+            ivWatchlistBadge = itemView.findViewById(R.id.ivWatchlistBadge);
             tvTitle = itemView.findViewById(R.id.tvTitle);
             tvSubtitle = itemView.findViewById(R.id.tvSubtitle);
         }

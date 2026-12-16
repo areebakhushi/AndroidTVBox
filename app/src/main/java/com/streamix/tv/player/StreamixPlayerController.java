@@ -50,7 +50,7 @@ public class StreamixPlayerController {
     private final List<String> audioTrackNames = new ArrayList<>();
     private final List<String> subtitleTrackNames = new ArrayList<>();
     private int selectedAudioIndex = 0;
-    private int selectedSubtitleIndex = 0; // 0 = Off or first
+    private int selectedSubtitleIndex = 0;
 
     private final Runnable progressSyncRunnable = new Runnable() {
         @Override
@@ -145,25 +145,27 @@ public class StreamixPlayerController {
         if (exoPlayer == null) return;
         audioTrackNames.clear();
         subtitleTrackNames.clear();
-        subtitleTrackNames.add("Off");
 
         Tracks tracks = exoPlayer.getCurrentTracks();
         for (Tracks.Group group : tracks.getGroups()) {
             if (group.getType() == C.TRACK_TYPE_AUDIO) {
                 for (int i = 0; i < group.length; i++) {
                     TrackGroup trackGroup = group.getMediaTrackGroup();
-                    audioTrackNames.add("Audio Track " + (audioTrackNames.size() + 1) + " (" + trackGroup.getFormat(i).language + ")");
+                    audioTrackNames.add("Track " + (audioTrackNames.size() + 1) + " (" + (trackGroup.getFormat(i).language != null ? trackGroup.getFormat(i).language : "en") + ")");
                 }
             } else if (group.getType() == C.TRACK_TYPE_TEXT) {
                 for (int i = 0; i < group.length; i++) {
                     TrackGroup trackGroup = group.getMediaTrackGroup();
-                    subtitleTrackNames.add(trackGroup.getFormat(i).language != null ? trackGroup.getFormat(i).language : "Subtitle " + (subtitleTrackNames.size()));
+                    subtitleTrackNames.add(trackGroup.getFormat(i).language != null ? trackGroup.getFormat(i).language : "Sub " + (subtitleTrackNames.size() + 1));
                 }
             }
         }
 
         if (audioTrackNames.isEmpty()) {
-            audioTrackNames.add("English (Dolby Atmos)");
+            audioTrackNames.add("Not available");
+        }
+        if (subtitleTrackNames.isEmpty()) {
+            subtitleTrackNames.add("Not available");
         }
 
         notifyTracks();
@@ -234,10 +236,10 @@ public class StreamixPlayerController {
     }
 
     private void notifyTracks() {
-        String audioLabel = audioTrackNames.isEmpty() ? "English (Dolby Atmos)" : audioTrackNames.get(selectedAudioIndex % audioTrackNames.size());
-        String subLabel = subtitleTrackNames.isEmpty() ? "Off" : subtitleTrackNames.get(selectedSubtitleIndex % subtitleTrackNames.size());
+        String audioLabel = audioTrackNames.isEmpty() ? "Not available" : audioTrackNames.get(selectedAudioIndex % audioTrackNames.size());
+        String subLabel = subtitleTrackNames.isEmpty() ? "Not available" : subtitleTrackNames.get(selectedSubtitleIndex % subtitleTrackNames.size());
         String speedLabel = speeds[speedIndex] + "x";
-        String qualityLabel = qualityIndex == 0 ? "4K HDR" : qualityIndex == 1 ? "1080p" : "720p";
+        String qualityLabel = qualityIndex == 0 ? "Fit" : qualityIndex == 1 ? "Fill" : "Zoom";
 
         listener.onTracksChanged(audioLabel, subLabel, speedLabel, qualityLabel);
     }

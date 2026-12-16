@@ -6,7 +6,7 @@
     android:layout_height="match_parent"
     android:background="@color/dark_surface_container_lowest">
 
-    <!-- ExoPlayer PlayerView container for live Media3 playback (clickable="false" so touches pass through to overlay controls) -->
+    <!-- ExoPlayer PlayerView container for live Media3 playback -->
     <androidx.media3.ui.PlayerView
         android:id="@+id/exoPlayerView"
         android:layout_width="0dp"
@@ -25,11 +25,56 @@
         android:id="@+id/playerOverlayScrim"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:background="#550D0D16"
+        android:background="#660D0D16"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Buffering Loading Indicator -->
+    <ProgressBar
+        android:id="@+id/playerLoadingSpinner"
+        style="?android:attr/progressBarStyleLarge"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:indeterminateTint="@color/dark_primary"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Error State Layout -->
+    <LinearLayout
+        android:id="@+id/playerErrorLayout"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:id="@+id/tvPlayerErrorMessage"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Unable to play video stream"
+            android:textColor="@color/dark_error"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnRetryPlayback"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:backgroundTint="@color/dark_primary"
+            android:text="Retry"
+            android:textColor="@color/dark_on_primary" />
+    </LinearLayout>
 
     <!-- Top Player Bar -->
     <LinearLayout
@@ -82,26 +127,10 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="monospace"
-                android:text="4K • DOLBY VISION"
+                android:text="Media3 ExoPlayer"
                 android:textColor="@color/dark_primary"
                 android:textSize="12sp" />
         </LinearLayout>
-
-        <FrameLayout
-            android:id="@+id/btnCast"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
-            android:background="@drawable/bg_button_secondary"
-            android:clickable="true"
-            android:focusable="true">
-
-            <ImageView
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:layout_gravity="center"
-                android:contentDescription="@null"
-                android:src="@drawable/ic_cast" />
-        </FrameLayout>
     </LinearLayout>
 
     <!-- Center Transport Controls -->
@@ -168,7 +197,7 @@
         </FrameLayout>
     </LinearLayout>
 
-    <!-- Bottom Scrubber & Audio/Subtitle Options -->
+    <!-- Bottom Scrubber Panel -->
     <LinearLayout
         android:id="@+id/bottomPlayerPanel"
         android:layout_width="0dp"
@@ -213,183 +242,6 @@
                 android:text="00:30"
                 android:textColor="@color/dark_on_surface_variant"
                 android:textSize="12sp" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_md"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <!-- 4 Action Tiles -->
-            <LinearLayout
-                android:id="@+id/btnSubtitles"
-                android:layout_width="0dp"
-                android:layout_height="58dp"
-                android:layout_weight="1"
-                android:background="@drawable/bg_tv_focus_card"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center"
-                android:orientation="vertical">
-
-                <ImageView
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:contentDescription="@null"
-                    android:src="@drawable/ic_subtitles" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="Subtitles"
-                    android:textColor="@color/dark_on_surface"
-                    android:textSize="11sp" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/btnAudioTrack"
-                android:layout_width="0dp"
-                android:layout_height="58dp"
-                android:layout_marginStart="@dimen/space_sm"
-                android:layout_weight="1"
-                android:background="@drawable/bg_tv_focus_card"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center"
-                android:orientation="vertical">
-
-                <ImageView
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:contentDescription="@null"
-                    android:src="@drawable/ic_audio" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="Audio"
-                    android:textColor="@color/dark_on_surface"
-                    android:textSize="11sp" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/btnSpeed"
-                android:layout_width="0dp"
-                android:layout_height="58dp"
-                android:layout_marginStart="@dimen/space_sm"
-                android:layout_weight="1"
-                android:background="@drawable/bg_tv_focus_card"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center"
-                android:orientation="vertical">
-
-                <ImageView
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:contentDescription="@null"
-                    android:src="@drawable/ic_speed" />
-
-                <TextView
-                    android:id="@+id/tvSpeedLabel"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="1.0x"
-                    android:textColor="@color/dark_on_surface"
-                    android:textSize="11sp" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/btnQuality"
-                android:layout_width="0dp"
-                android:layout_height="58dp"
-                android:layout_marginStart="@dimen/space_sm"
-                android:layout_weight="1"
-                android:background="@drawable/bg_tv_focus_card"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center"
-                android:orientation="vertical">
-
-                <ImageView
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:contentDescription="@null"
-                    android:src="@drawable/ic_hd" />
-
-                <TextView
-                    android:id="@+id/tvQualityLabel"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="4K HDR"
-                    android:textColor="@color/dark_on_surface"
-                    android:textSize="11sp" />
-            </LinearLayout>
-
-            <!-- Active Track Summary Drawer -->
-            <LinearLayout
-                android:layout_width="300dp"
-                android:layout_height="58dp"
-                android:layout_marginStart="@dimen/space_md"
-                android:background="@drawable/bg_card_surface"
-                android:gravity="center_vertical"
-                android:orientation="vertical"
-                android:paddingStart="@dimen/space_md"
-                android:paddingEnd="@dimen/space_md">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Audio Track"
-                        android:textColor="@color/dark_on_surface"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/tvSelectedAudio"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="English (Dolby Atmos)"
-                        android:textColor="@color/dark_primary"
-                        android:textSize="12sp" />
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Subtitles"
-                        android:textColor="@color/dark_on_surface"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/tvSelectedSubtitle"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="English (CC)"
-                        android:textColor="@color/dark_on_surface_variant"
-                        android:textSize="12sp" />
-                </LinearLayout>
-            </LinearLayout>
         </LinearLayout>
     </LinearLayout>
 

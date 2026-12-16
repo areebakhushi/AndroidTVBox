@@ -24,6 +24,19 @@
             android:layout_height="match_parent"
             android:contentDescription="@null"
             android:scaleType="centerCrop" />
+
+        <ImageView
+            android:id="@+id/ivWatchlistBadge"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_gravity="top|end"
+            android:layout_margin="8dp"
+            android:background="@drawable/bg_button_secondary"
+            android:clickable="true"
+            android:focusable="true"
+            android:padding="6dp"
+            android:src="@drawable/ic_add"
+            android:contentDescription="Save to Watchlist" />
     </androidx.cardview.widget.CardView>
 
     <LinearLayout
